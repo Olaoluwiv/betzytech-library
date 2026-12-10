@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8100";
+const API_URL = "";
 
 const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-button");
