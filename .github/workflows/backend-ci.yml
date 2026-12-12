@@ -67,3 +67,22 @@ jobs:
           tags: |
             olaoluwiv/betzytech-library-frontend:latest
             olaoluwiv/betzytech-library-frontend:${{ github.sha }}
+
+
+  deploy-local:
+    needs: build-and-push
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, Windows, X64, betzytech-local]
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy with Docker Compose
+        shell: pwsh
+        run: |
+          docker compose -f deployment/docker-compose.yml pull
+          docker compose -f deployment/docker-compose.yml up -d --remove-orphans
