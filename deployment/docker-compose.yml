@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: olaoluwiv/betzytech-library-backend:${IMAGE_TAG:-latest}
+    container_name: betzytech-library-backend
+    environment:
+      - DATABASE_PATH=/data/betzytech.db
+    volumes:
+      - library-data:/data
+    restart: unless-stopped
+
+  frontend:
+    image: olaoluwiv/betzytech-library-frontend:${IMAGE_TAG:-latest}
+    container_name: betzytech-library-frontend
+    ports:
+      - "8085:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  library-data:
